@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Busan Compass | 외국인을 위한 부산 여행 가이드</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <span class="logo-icon"><i class="fa-solid fa-compass"></i></span>
+        <div class="logo-text">
+          <span class="brand-title">Busan Compass</span>
+          <span class="brand-subtitle">부산 트래블 가이드</span>
+        </div>
+      </div>
+      
+      <div class="header-controls">
+        <!-- Language Switcher -->
+        <div class="lang-selector">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="ko">KO</button>
+          <button class="lang-btn" data-lang="ja">JA</button>
+          <button class="lang-btn" data-lang="zh">ZH</button>
+        </div>
+
+        <!-- Saved Places Modal Trigger -->
+        <button id="bookmark-btn" class="icon-btn" title="Saved Places">
+          <i class="fa-solid fa-heart"></i>
+          <span id="saved-count-badge" class="badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <div class="hero-badge" id="hero-badge">🌊 The Ocean Capital of Korea</div>
+      <h1 id="hero-title">Experience the Magic of Busan</h1>
+      <p id="hero-desc">Discover oceanfront temples, golden beaches, vibrant night markets, and local cuisine tailored for international travelers.</p>
+      
+      <!-- Quick Search & Filter Bar -->
+      <div class="search-box-wrapper">
+        <div class="search-input-group">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="place-search" placeholder="Search attractions, food, subway stations, or districts...">
+          <button id="clear-search" class="clear-btn" style="display: none;"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Container -->
+  <main class="main-container">
+    <!-- Category Tabs -->
+    <nav class="category-tabs">
+      <button class="tab-btn active" data-category="all">
+        <i class="fa-solid fa-grip"></i> <span class="tab-label" data-i18n="tab_all">All Highlights</span>
+      </button>
+      <button class="tab-btn" data-category="beach">
+        <i class="fa-solid fa-umbrella-beach"></i> <span class="tab-label" data-i18n="tab_beach">Beaches & Coast</span>
+      </button>
+      <button class="tab-btn" data-category="culture">
+        <i class="fa-solid fa-torii-gate"></i> <span class="tab-label" data-i18n="tab_culture">Heritage & Culture</span>
+      </button>
+      <button class="tab-btn" data-category="food">
+        <i class="fa-solid fa-utensils"></i> <span class="tab-label" data-i18n="tab_food">Food & Markets</span>
+      </button>
+      <button class="tab-btn" data-category="view">
+        <i class="fa-solid fa-mountain-sun"></i> <span class="tab-label" data-i18n="tab_view">Scenic & Skyline</span>
+      </button>
+      <button class="tab-btn" data-category="night">
+        <i class="fa-solid fa-moon"></i> <span class="tab-label" data-i18n="tab_night">Nightlife & Lights</span>
+      </button>
+    </nav>
+
+    <!-- Zone / District Filters -->
+    <div class="zone-filter-bar">
+      <span class="filter-label" data-i18n="filter_district">Area:</span>
+      <div class="zone-chips" id="zone-chips">
+        <button class="chip active" data-district="all">All Busan</button>
+        <button class="chip" data-district="Haeundae">Haeundae / Gijang</button>
+        <button class="chip" data-district="Gwangalli">Gwangalli / Suyeong</button>
+        <button class="chip" data-district="Nampo">Nampo / Jagalchi</button>
+        <button class="chip" data-district="Seomyeon">Seomyeon / Busanjin</button>
+        <button class="chip" data-district="Yeongdo">Yeongdo / Songdo</button>
+      </div>
+    </div>
+
+    <!-- Active Places Grid -->
+    <section class="places-section">
+      <div class="section-header">
+        <h2 id="section-title">Must-Visit Spots <span id="spots-count" class="counter">(12)</span></h2>
+        <span class="tip-inline"><i class="fa-solid fa-circle-info"></i> Click any card for transit directions & foreigner tips</span>
+      </div>
+
+      <div class="places-grid" id="places-grid">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div id="no-results" class="no-results" style="display: none;">
+        <i class="fa-regular fa-face-frown-open"></i>
+        <h3 data-i18n="no_results_title">No spots match your search</h3>
+        <p data-i18n="no_results_desc">Try searching for keywords like "beach", "market", "Haeundae", or "temple".</p>
+      </div>
+    </section>
+
+    <!-- Essential Tourist Toolkits -->
+    <section class="tourist-toolkit">
+      <div class="section-header">
+        <h2 data-i18n="toolkit_title">Essential Foreigner Survival Toolkit</h2>
+        <p data-i18n="toolkit_subtitle">Everything you need to navigate Busan without getting lost or confused.</p>
+      </div>
+
+      <div class="toolkit-grid">
+        <!-- Card 1: Transportation Guide -->
+        <div class="toolkit-card">
+          <div class="card-icon"><i class="fa-solid fa-train-subway"></i></div>
+          <h3 data-i18n="transit_title">Subway & Bus Master Guide</h3>
+          <p data-i18n="transit_desc">Busan has 4 subway lines + Donghae line. Foreigner debit cards may not tap directly on buses/subway.</p>
+          <ul class="toolkit-tips">
+            <li><strong>T-Money / WOWPASS:</strong> Purchase at any convenience store (CU, GS25) or Incheon/Gimhae Airport. Reload with cash (KRW).</li>
+            <li><strong>Subway Line 2 (Green):</strong> Connects Seomyeon, Gwangalli Beach, Centum City, and Haeundae Beach.</li>
+            <li><strong>Transfer Discount:</strong> Free transfer within 30 minutes when tapping off the bus/subway.</li>
+          </ul>
+          <button class="btn-subtle" onclick="openTransitModal()"><i class="fa-solid fa-route"></i> Subway Line Highlights</button>
+        </div>
+
+        <!-- Card 2: Essential Korean Phrases with Audio/Pronunciation -->
+        <div class="toolkit-card">
+          <div class="card-icon"><i class="fa-solid fa-comments"></i></div>
+          <h3 data-i18n="phrases_title">Emergency & Restaurant Phrases</h3>
+          <p data-i18n="phrases_desc">Handy Korean expressions with romanized phonetics and Busan Satoori flavor.</p>
+          <div class="phrase-list-mini" id="mini-phrase-list">
+            <!-- Populated by JS -->
+          </div>
+          <button class="btn-subtle" onclick="openPhraseModal()"><i class="fa-solid fa-volume-high"></i> View Full Phrasebook</button>
+        </div>
+
+        <!-- Card 3: Maps & Navigation Advice -->
+        <div class="toolkit-card">
+          <div class="card-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+          <h3 data-i18n="nav_title">Navigation App Notice</h3>
+          <p data-i18n="nav_desc">Google Maps walking directions do NOT work well in South Korea due to spatial data laws.</p>
+          <ul class="toolkit-tips">
+            <li><strong>Naver Map:</strong> Offers English UI and accurate walking/bus routes. (Highly recommended)</li>
+            <li><strong>KakaoMap:</strong> Great for real-time bus arrivals.</li>
+            <li><strong>Kakao T:</strong> The Uber of Korea (works with foreign phone numbers & international cards).</li>
+          </ul>
+          <div class="app-links">
+            <a href="https://map.naver.com" target="_blank" rel="noopener" class="app-chip"><i class="fa-solid fa-external-link"></i> Naver Map</a>
+            <a href="https://map.kakao.com" target="_blank" rel="noopener" class="app-chip"><i class="fa-solid fa-external-link"></i> KakaoMap</a>
+          </div>
+        </div>
+
+        <!-- Card 4: Currency & Tax Refund & Emergency -->
+        <div class="toolkit-card">
+          <div class="card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3 data-i18n="emergency_title">Emergency & Currency Tips</h3>
+          <p data-i18n="emergency_desc">Numbers and emergency contacts available 24/7 with English interpreters.</p>
+          <ul class="toolkit-tips">
+            <li><strong>1330:</strong> Korea Travel Hotline (Free, English, 24/7 assistance & translation)</li>
+            <li><strong>112 / 119:</strong> Police / Ambulance & Fire</li>
+            <li><strong>Money Exchange:</strong> Seomyeon Station or Nampo-dong currency stalls offer better rates than airports.</li>
+            <li><strong>Credit Cards:</strong> Visa & Mastercard are accepted almost everywhere except traditional food stalls.</li>
+          </ul>
+          <a href="tel:1330" class="call-btn"><i class="fa-solid fa-phone"></i> Call 1330 Korea Travel Hotline</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated Itinerary Suggestions -->
+    <section class="itinerary-section">
+      <div class="section-header">
+        <h2 data-i18n="itinerary_title">Popular Busan Itinerary Plans</h2>
+        <p data-i18n="itinerary_subtitle">Pre-planned routes designed to minimize subway transit time.</p>
+      </div>
+
+      <div class="itinerary-grid">
+        <div class="itinerary-card">
+          <div class="itinerary-tag">Day 1: Ocean & Glamour</div>
+          <h3>East Coast & Haeundae</h3>
+          <ol class="itinerary-steps">
+            <li><strong>Morning:</strong> Haedong Yonggungsa Temple (Temple built on ocean rocks)</li>
+            <li><strong>Lunch:</strong> Cheongsapo Seafood & Grilled Clams</li>
+            <li><strong>Afternoon:</strong> Blue Line Park Capsule Train along the coastal cliffs</li>
+            <li><strong>Sunset:</strong> Haeundae Beach & BUSAN X the SKY observatory</li>
+            <li><strong>Dinner:</strong> Haeundae Traditional Market (Hotteok & Dwaeji Gukbap)</li>
+          </ol>
+        </div>
+
+        <div class="itinerary-card">
+          <div class="itinerary-tag">Day 2: Culture & Colors</div>
+          <h3>Old Busan & Southern Views</h3>
+          <ol class="itinerary-steps">
+            <li><strong>Morning:</strong> Gamcheon Culture Village (The colorful hillside alleys)</li>
+            <li><strong>Lunch:</strong> Jagalchi Fish Market (Fresh sashimi / cooked seafood)</li>
+            <li><strong>Afternoon:</strong> BIFF Square & Gukje Market street food exploration</li>
+            <li><strong>Late Afternoon:</strong> Songdo Marine Cable Car with glass floor</li>
+            <li><strong>Night:</strong> Gwangalli Beach drone light show (Saturday nights) & Diamond Bridge</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="modal-backdrop" style="display: none;">
+    <div class="modal-dialog">
+      <button class="modal-close" onclick="closeModal('detail-modal')"><i class="fa-solid fa-xmark"></i></button>
+      <div id="modal-body-content">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Places Drawer / Modal -->
+  <div id="saved-modal" class="modal-backdrop" style="display: none;">
+    <div class="modal-dialog">
+      <button class="modal-close" onclick="closeModal('saved-modal')"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-heart" style="color: #e63946;"></i> <span data-i18n="saved_places_title">My Saved Busan Places</span></h2>
+      </div>
+      <div id="saved-places-list" class="saved-places-container">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Phrasebook Modal -->
+  <div id="phrase-modal" class="modal-backdrop" style="display: none;">
+    <div class="modal-dialog modal-lg">
+      <button class="modal-close" onclick="closeModal('phrase-modal')"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-language"></i> <span data-i18n="full_phrase_title">Traveler's Korean & Busan Dialect</span></h2>
+        <p>Tap the speaker icon to listen to accurate Korean pronunciation!</p>
+      </div>
+      <div class="phrase-category-filter">
+        <button class="phrase-cat-btn active" data-pcat="all">All Phrases</button>
+        <button class="phrase-cat-btn" data-pcat="ordering">Ordering & Dining</button>
+        <button class="phrase-cat-btn" data-pcat="shopping">Shopping & Money</button>
+        <button class="phrase-cat-btn" data-pcat="transit">Directions & Taxi</button>
+        <button class="phrase-cat-btn" data-pcat="busan">Busan Satoori (Fun Local Dialect!)</button>
+      </div>
+      <div id="phrase-table" class="phrase-table">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Subway Transit Quick Guide Modal -->
+  <div id="transit-modal" class="modal-backdrop" style="display: none;">
+    <div class="modal-dialog">
+      <button class="modal-close" onclick="closeModal('transit-modal')"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-train-subway"></i> Busan Metro Key Lines</h2>
+        <p>Busan Metro is clean, punctual, and fully equipped with English announcements & signs.</p>
+      </div>
+      <div class="metro-lines-guide">
+        <div class="metro-card line-1">
+          <div class="line-badge l1">Line 1 (Orange)</div>
+          <h4>Busan Station, Nampo, Jagalchi, Seomyeon, Dongnae</h4>
+          <p>The historical north-south line connecting the KTX high-speed train terminal (Busan Station) to markets and Old Busan.</p>
+        </div>
+        <div class="metro-card line-2">
+          <div class="line-badge l2">Line 2 (Green)</div>
+          <h4>Haeundae, Gwangalli (Geumnyeonsan), Centum City, Seomyeon</h4>
+          <p>The primary tourist line along the southern oceanfront, connecting the biggest beaches and youth shopping districts.</p>
+        </div>
+        <div class="metro-card line-donghae">
+          <div class="line-badge ldh">Donghae Line (Light Blue)</div>
+          <h4>BEXCO, Osiria (Lotte World & Yonggungsa), Gijang</h4>
+          <p>Coastal commuter rail heading up to the Gijang temple & luxury resort coastline.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>Busan Compass</h3>
+        <p>A zero-dependency standalone web app dedicated to making Busan travel effortless, memorable, and enjoyable for visitors worldwide.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Direct File Execution</h4>
+        <p>No build step or local server required. Double-click <code>index.html</code> in any modern browser (Chrome, Edge, Safari, Firefox).</p>
+      </div>
+      <div class="footer-col">
+        <h4>Official Resources</h4>
+        <ul class="footer-links">
+          <li><a href="https://www.visitbusan.net" target="_blank" rel="noopener">Visit Busan Official Portal</a></li>
+          <li><a href="https://english.visitkorea.or.kr" target="_blank" rel="noopener">Korea Tourism Organization (KTO)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Busan Compass. Built with pure HTML, CSS, and Vanilla JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
